@@ -799,7 +799,6 @@
 
     let audioCtx = null;
     let audioUnlocked = false;
-    let lastScratchTick = 0;
     let state = loadState();
     let isAdminAuthed = false;
     let vipMode = {
@@ -871,27 +870,6 @@
     ["touchstart", "touchend", "pointerdown", "click"].forEach((evt) => {
       document.addEventListener(evt, unlockAudio, { passive: true });
     });
-
-    async function playScratchTick() {
-      const nowMs = Date.now();
-      if (nowMs - lastScratchTick < 95) return;
-      lastScratchTick = nowMs;
-      try {
-        const ctxAudio = ensureAudio();
-        if (!ctxAudio) return;
-        if (ctxAudio.state === "suspended") await ctxAudio.resume();
-        const osc = ctxAudio.createOscillator();
-        const gain = ctxAudio.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(1150 + Math.random() * 450, ctxAudio.currentTime);
-        gain.gain.setValueAtTime(0.0001, ctxAudio.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.04, ctxAudio.currentTime + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + 0.06);
-        osc.connect(gain).connect(ctxAudio.destination);
-        osc.start();
-        osc.stop(ctxAudio.currentTime + 0.07);
-      } catch (_) {}
-    }
 
     async function playDenomSound(amount) {
       try {
@@ -1027,9 +1005,9 @@
       const { idx, amount, time, ts, isTest } = pendingReveal;
       if (isTest) {
         allMode.openedMap[idx] = amount;
-        state.testHistory.unshift({ label: `Bao #${idx + 1}`, amount, time, ts });
+        state.testHistory.unshift({ label: "Bao lì xì", amount, time, ts });
       } else {
-        state.realHistory.unshift({ label: `Bao #${idx + 1}`, amount, time, ts });
+        state.realHistory.unshift({ label: "Bao lì xì", amount, time, ts });
       }
       saveState();
       renderHistory();
@@ -1061,7 +1039,6 @@
       scratchCtx.arc(clientX - rect.left, clientY - rect.top, 22, 0, Math.PI * 2);
       scratchCtx.fill();
       scratchCtx.restore();
-      playScratchTick();
       if (getScratchClearedRatio() >= 0.55) completeScratch();
     }
 
@@ -1091,9 +1068,9 @@
           btn.style.setProperty("--env-bg", t.bg);
           btn.style.setProperty("--env-mid", t.mid);
           btn.style.setProperty("--env-border", t.border);
-          btn.innerHTML = `<div class="seal">✓</div><div class="env-label">BAO #${i + 1}</div><div class="env-amount">${formatVND(openedAmount)}</div>`;
+          btn.innerHTML = `<div class="seal">✓</div><div class="env-label">BAO LÌ XÌ</div><div class="env-amount">${formatVND(openedAmount)}</div>`;
         } else {
-          btn.innerHTML = `<div class="seal">🐐</div><div class="env-label">BAO #${i + 1}</div>`;
+          btn.innerHTML = `<div class="seal">🐐</div><div class="env-label">BAO LÌ XÌ</div>`;
         }
         btn.addEventListener("click", () => handleOpenEnvelope(i, btn));
         gridEl.appendChild(btn);
@@ -1148,7 +1125,7 @@
           requestAnimationFrame(() => initScratchLayer());
         } else {
           allMode.openedMap[idx] = amount;
-          state.testHistory.unshift({ label: `Bao #${idx + 1}`, amount, time: now, ts: nowObj.getTime() });
+          state.testHistory.unshift({ label: "Bao lì xì", amount, time: now, ts: nowObj.getTime() });
           saveState();
           renderHistory();
           renderGrid();
