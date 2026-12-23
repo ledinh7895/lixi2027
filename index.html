@@ -55,7 +55,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 60;
+      z-index: 100;
     }
 
     .app {
@@ -229,13 +229,15 @@
     }
 
     .envelope.opened {
-      opacity: 0.95;
+      opacity: 0.96;
       cursor: default;
-      background: linear-gradient(165deg, rgba(94, 11, 17, 0.92) 0%, rgba(61, 6, 10, 0.94) 100%);
-      border-color: rgba(248, 212, 119, 0.95);
+      background: linear-gradient(165deg, var(--env-mid, rgba(94, 11, 17, 0.92)) 0%, var(--env-bg, rgba(61, 6, 10, 0.94)) 100%);
+      border-color: var(--env-border, rgba(248, 212, 119, 0.95));
     }
 
     .envelope.opened::before {
+      background: linear-gradient(180deg, var(--env-mid, #9b0c15), var(--env-bg, #5e050b));
+      border-bottom-color: var(--env-border, var(--gold));
       opacity: 0.35;
     }
 
@@ -664,7 +666,7 @@
     </div>
   </div>
 
-  <!-- Modal VIP (50k – 1500k) -->
+  <!-- Modal VIP (10k – 1500k) -->
   <div class="modal-backdrop" id="vipModal" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="logo-2027">👑 VIP</div>
@@ -672,8 +674,10 @@
       <div class="stat-box" id="vipStats"></div>
 
       <div class="folder-box">
-        <div class="folder-title">Tỉ lệ mở mệnh giá VIP (50k – 1500k)</div>
+        <div class="folder-title">Tỉ lệ mở mệnh giá VIP (10k – 1500k)</div>
         <div class="vip-grid">
+          <label class="vip-item"><span>10k</span><input type="number" id="vip10" min="0" step="1" /></label>
+          <label class="vip-item"><span>20k</span><input type="number" id="vip20" min="0" step="1" /></label>
           <label class="vip-item"><span>50k</span><input type="number" id="vip50" min="0" step="1" /></label>
           <label class="vip-item"><span>100k</span><input type="number" id="vip100" min="0" step="1" /></label>
           <label class="vip-item"><span>200k</span><input type="number" id="vip200" min="0" step="1" /></label>
@@ -712,26 +716,26 @@
     const ADMIN_PASS = "113392";
     const ALL_SET = [10000, 20000, 50000, 100000, 200000, 500000];
     const DEFAULT_DENOMS = [10000, 20000, 50000, 100000, 200000, 500000];
-    const VIP_DENOMS = [50000, 100000, 200000, 500000, 1000000, 1500000];
+    const VIP_DENOMS = [10000, 20000, 50000, 100000, 200000, 500000, 1000000, 1500000];
 
     const BILL_THEMES = {
-      10000:   { bg: "#2b6f73", mid: "#5aa5a3", border: "#d9b35f", goat: "#ffe39a" },
-      20000:   { bg: "#24669e", mid: "#5da4d6", border: "#e4c46e", goat: "#fff0b8" },
-      50000:   { bg: "#9e3b67", mid: "#df7aa8", border: "#f5d37c", goat: "#fff1be" },
-      100000:  { bg: "#1c6b47", mid: "#4ca678", border: "#e8c86f", goat: "#fff2be" },
-      200000:  { bg: "#9e3d33", mid: "#df7967", border: "#f3cf76", goat: "#ffefba" },
-      500000:  { bg: "#1e4b8f", mid: "#4e83c4", border: "#e6c36c", goat: "#fff0b8" },
+      10000:   { bg: "#5c4a32", mid: "#9c845c", border: "#e2c88b", goat: "#fff2cc" },
+      20000:   { bg: "#1f5c8a", mid: "#4b90c2", border: "#e4c46e", goat: "#fff0b8" },
+      50000:   { bg: "#8f325c", mid: "#c96b94", border: "#f5d37c", goat: "#fff1be" },
+      100000:  { bg: "#1b6647", mid: "#4b9c78", border: "#e8c86f", goat: "#fff2be" },
+      200000:  { bg: "#9c3b2f", mid: "#d4725d", border: "#f3cf76", goat: "#ffefba" },
+      500000:  { bg: "#1a5f7a", mid: "#4695b3", border: "#e6c36c", goat: "#fff0b8" },
       1000000: { bg: "#8f6416", mid: "#d6a434", border: "#fff0b5", goat: "#fff8d6" },
       1500000: { bg: "#7d1736", mid: "#c8446c", border: "#ffd37d", goat: "#fff1be" }
     };
 
     const BILL_ART_IMAGES = {
-      10000: "",
-      20000: "",
-      50000: "",
-      100000: "",
-      200000: "",
-      500000: "",
+      10000: "./10.webp",
+      20000: "./20.webp",
+      50000: "./50.webp",
+      100000: "./100.webp",
+      200000: "./200.webp",
+      500000: "./500.webp",
       1000000: "",
       1500000: ""
     };
@@ -794,12 +798,13 @@
     ];
 
     let audioCtx = null;
+    let audioUnlocked = false;
     let lastScratchTick = 0;
     let state = loadState();
     let isAdminAuthed = false;
     let vipMode = {
       active: false,
-      weights: { 50000: 60, 100000: 20, 200000: 10, 500000: 6, 1000000: 3, 1500000: 1 }
+      weights: { 10000: 0, 20000: 0, 50000: 60, 100000: 20, 200000: 10, 500000: 6, 1000000: 3, 1500000: 1 }
     };
     let allMode = { active: false, assignments: [], openedMap: {} };
     let isOpening = false;
@@ -818,6 +823,8 @@
     const vipModal = document.getElementById("vipModal");
     const vipStats = document.getElementById("vipStats");
     const vipInputs = {
+      10000: document.getElementById("vip10"),
+      20000: document.getElementById("vip20"),
       50000: document.getElementById("vip50"),
       100000: document.getElementById("vip100"),
       200000: document.getElementById("vip200"),
@@ -837,23 +844,48 @@
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) return null;
       if (!audioCtx) audioCtx = new AudioContext();
-      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
       return audioCtx;
     }
 
-    function playScratchTick() {
+    function unlockAudio() {
+      const ctxAudio = ensureAudio();
+      if (!ctxAudio) return;
+      try {
+        const buffer = ctxAudio.createBuffer(1, 1, 22050);
+        const src = ctxAudio.createBufferSource();
+        src.buffer = buffer;
+        src.connect(ctxAudio.destination);
+        if (src.start) src.start(0);
+        else if (src.noteOn) src.noteOn(0);
+        if (ctxAudio.state === "suspended") {
+          ctxAudio.resume().then(() => { audioUnlocked = true; }).catch(() => {});
+        } else {
+          audioUnlocked = true;
+        }
+      } catch (_) {}
+    }
+
+    ["touchstart", "touchend", "pointerdown", "click"].forEach((evt) => {
+      document.addEventListener(evt, unlockAudio, { passive: true });
+    });
+
+    async function playScratchTick() {
       const nowMs = Date.now();
       if (nowMs - lastScratchTick < 95) return;
       lastScratchTick = nowMs;
       try {
         const ctxAudio = ensureAudio();
         if (!ctxAudio) return;
+        if (ctxAudio.state === "suspended") await ctxAudio.resume();
         const osc = ctxAudio.createOscillator();
         const gain = ctxAudio.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(1150 + Math.random() * 450, ctxAudio.currentTime);
         gain.gain.setValueAtTime(0.0001, ctxAudio.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.03, ctxAudio.currentTime + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.04, ctxAudio.currentTime + 0.01);
         gain.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + 0.06);
         osc.connect(gain).connect(ctxAudio.destination);
         osc.start();
@@ -861,10 +893,11 @@
       } catch (_) {}
     }
 
-    function playDenomSound(amount) {
+    async function playDenomSound(amount) {
       try {
         const ctxAudio = ensureAudio();
         if (!ctxAudio) return;
+        if (ctxAudio.state === "suspended") await ctxAudio.resume();
         const cfg = DENOM_SOUNDS[amount] || DENOM_SOUNDS[10000];
         const now = ctxAudio.currentTime;
         cfg.notes.forEach((freq, idx) => {
@@ -874,7 +907,7 @@
           const start = now + idx * cfg.step;
           osc.frequency.setValueAtTime(freq, start);
           gain.gain.setValueAtTime(0.0001, start);
-          gain.gain.exponentialRampToValueAtTime(cfg.type === "sawtooth" ? 0.05 : 0.12, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(cfg.type === "sawtooth" ? 0.06 : 0.14, start + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0001, start + cfg.dur);
           osc.connect(gain).connect(ctxAudio.destination);
           osc.start(start);
@@ -919,10 +952,10 @@
     function pickVipAmount() {
       const list = VIP_DENOMS.map((val) => ({ val, w: Math.max(0, Number(vipMode.weights[val]) || 0) }));
       const total = list.reduce((s, x) => s + x.w, 0);
-      if (total <= 0) return 50000;
+      if (total <= 0) return 10000;
       let r = Math.random() * total;
       for (const x of list) { r -= x.w; if (r <= 0) return x.val; }
-      return 50000;
+      return 10000;
     }
 
     function pickNormalAmount() {
@@ -938,8 +971,9 @@
 
     function buildBillCard(amount, wish) {
       const artUrl = createBillArtDataUri(amount);
+      const t = BILL_THEMES[amount] || BILL_THEMES[10000];
       return `
-        <div class="bill-card" style="background-image:url('${artUrl}')">
+        <div class="bill-card" style="background-image:url('${artUrl}');border:1px solid ${t.border};">
           <div class="bill-content">
             <div class="bill-corner">
               <span>${formatVND(amount)}</span>
@@ -1018,6 +1052,7 @@
     let isScratching = false;
     function scratchAt(clientX, clientY) {
       if (!pendingReveal || pendingReveal.completed) return;
+      unlockAudio();
       const rect = scratchCanvas.getBoundingClientRect();
       scratchCtx.save();
       scratchCtx.globalCompositeOperation = "destination-out";
@@ -1032,6 +1067,7 @@
 
     scratchCanvas.addEventListener("pointerdown", (e) => {
       e.preventDefault();
+      unlockAudio();
       isScratching = true;
       scratchCanvas.setPointerCapture?.(e.pointerId);
       scratchAt(e.clientX, e.clientY);
@@ -1050,9 +1086,15 @@
         const btn = document.createElement("button");
         btn.className = `envelope ${isOpened ? "opened" : ""}`;
         btn.disabled = isOpened;
-        btn.innerHTML = isOpened
-          ? `<div class="seal">✓</div><div class="env-label">BAO #${i + 1}</div><div class="env-amount">${formatVND(openedAmount)}</div>`
-          : `<div class="seal">🐐</div><div class="env-label">BAO #${i + 1}</div>`;
+        if (isOpened) {
+          const t = BILL_THEMES[openedAmount] || BILL_THEMES[10000];
+          btn.style.setProperty("--env-bg", t.bg);
+          btn.style.setProperty("--env-mid", t.mid);
+          btn.style.setProperty("--env-border", t.border);
+          btn.innerHTML = `<div class="seal">✓</div><div class="env-label">BAO #${i + 1}</div><div class="env-amount">${formatVND(openedAmount)}</div>`;
+        } else {
+          btn.innerHTML = `<div class="seal">🐐</div><div class="env-label">BAO #${i + 1}</div>`;
+        }
         btn.addEventListener("click", () => handleOpenEnvelope(i, btn));
         gridEl.appendChild(btn);
       }
@@ -1083,6 +1125,7 @@
     function handleOpenEnvelope(idx, btnEl) {
       if (isOpening) return;
       if (allMode.active && allMode.openedMap[idx] !== undefined) return;
+      unlockAudio();
       isOpening = true;
       btnEl.classList.add("opening");
 
@@ -1241,7 +1284,10 @@
     document.getElementById("btnCloseVip").addEventListener("click", () => vipModal.classList.remove("show"));
     document.getElementById("btnLogoutAdmin").addEventListener("click", () => { isAdminAuthed = false; vipModal.classList.remove("show"); });
 
-    btnRevealNow.addEventListener("click", completeScratch);
+    btnRevealNow.addEventListener("click", () => {
+      unlockAudio();
+      completeScratch();
+    });
     btnCloseResult.addEventListener("click", () => {
       if (pendingReveal && !pendingReveal.completed) return;
       resultModal.classList.remove("show"); pendingReveal = null;
