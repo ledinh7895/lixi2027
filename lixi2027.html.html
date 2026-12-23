@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#8f0d15" />
+  <title>Lì Xì Tết 2027 - Đinh Mùi</title>
+  <style>
+    :root {
+      --red-dark: #5e050b;
+      --red-main: #a8101a;
+      --gold: #f8d477;
+      --gold-deep: #c99528;
+      --cream: #fff7e6;
+      --ink: #3a080c;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: var(--cream);
+      background-color: #6b060d;
+      overflow-x: hidden;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 46%, rgba(46, 2, 6, 0.42) 0%, rgba(46, 2, 6, 0.16) 58%, rgba(30, 1, 4, 0.56) 100%),
+        url("./tet-2027-bg.webp") center top / cover no-repeat;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: calc(18px + var(--safe-top)) 16px calc(32px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      position: relative;
+      text-align: center;
+      padding-right: 44px;
+      padding-left: 44px;
+    }
+
+    .gear-wrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40px;
+      height: 40px;
+    }
+
+    .gear-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(34, 4, 7, 0.72);
+      border: 1.5px solid rgba(248, 212, 119, 0.8);
+      color: var(--gold);
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .cover-x {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(58, 8, 12, 0.96);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+      place-items: center;
+      z-index: 5;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .gear-wrap.masked .cover-x {
+      display: grid;
+    }
+
+    .logo-2027 {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(34, 4, 7, 0.68);
+      border: 1.5px solid rgba(248, 212, 119, 0.78);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      margin: 10px 0 4px;
+      font-size: clamp(24px, 7vw, 30px);
+      color: var(--gold);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78), 0 0 24px rgba(248, 212, 119, 0.2);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--cream);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font: inherit;
+      border: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      background: linear-gradient(180deg, #ffe6a6, var(--gold));
+      box-shadow: 0 4px 0 var(--gold-deep), 0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--gold-deep);
+    }
+
+    .btn-ghost {
+      color: var(--gold);
+      background: rgba(34, 4, 7, 0.68);
+      border: 1px solid rgba(248, 212, 119, 0.55);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .envelope {
+      position: relative;
+      aspect-ratio: 3 / 4.2;
+      border-radius: 14px;
+      background: linear-gradient(165deg, #e62e3b 0%, #b5121c 62%, #860911 100%);
+      border: 1.5px solid rgba(248, 212, 119, 0.86);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.44), inset 0 0 0 2px rgba(248, 212, 119, 0.22);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease, opacity 0.25s ease;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: -42%;
+      left: -15%;
+      width: 130%;
+      height: 76%;
+      background: linear-gradient(180deg, #d11b28, #9b0c15);
+      border-bottom: 2px solid var(--gold);
+      border-radius: 0 0 55% 55%;
+      transform-origin: top center;
+      transition: transform 0.45s cubic-bezier(0.2, 1.2, 0.4, 1);
+    }
+
+    .envelope.opening {
+      animation: shakeEnv 0.42s ease;
+    }
+
+    .envelope.opening::before {
+      transform: rotateX(155deg);
+    }
+
+    .envelope.opened {
+      opacity: 0.95;
+      cursor: default;
+      background: linear-gradient(165deg, rgba(94, 11, 17, 0.92) 0%, rgba(61, 6, 10, 0.94) 100%);
+      border-color: rgba(248, 212, 119, 0.95);
+    }
+
+    .envelope.opened::before {
+      opacity: 0.35;
+    }
+
+    @keyframes shakeEnv {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-5deg) scale(1.04); }
+      50% { transform: rotate(5deg) scale(1.06); }
+      75% { transform: rotate(-3deg) scale(1.03); }
+    }
+
+    .seal {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff2c6, var(--gold) 55%, var(--gold-deep));
+      color: var(--red-dark);
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .env-label {
+      position: relative;
+      z-index: 2;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .env-amount {
+      position: relative;
+      z-index: 2;
+      margin-top: 8px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(248, 212, 119, 0.18);
+      border: 1px solid rgba(248, 212, 119, 0.75);
+      color: #ffe8a3;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .history {
+      background: rgba(32, 3, 6, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(248, 212, 119, 0.48);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 180px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 247, 230, 0.1);
+      font-size: 13px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      background: linear-gradient(170deg, #b8141f, #6b060d);
+      border: 2px solid var(--gold);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal input[type="password"],
+    .modal input[type="number"],
+    .modal textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid rgba(248, 212, 119, 0.55);
+      background: rgba(48, 3, 7, 0.78);
+      color: var(--cream);
+      padding: 12px;
+      font-size: 15px;
+      margin: 8px 0 12px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .modal textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .folder-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(248, 212, 119, 0.45);
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .folder-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .settings-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .exit-row {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      background: transparent;
+      margin-top: 10px;
+      padding: 0;
+    }
+
+    .exit-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(48, 3, 7, 0.85);
+      border: 1.2px solid rgba(248, 212, 119, 0.8);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .vip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .vip-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 12px;
+    }
+
+    .vip-item input {
+      width: 64px !important;
+      margin: 0 !important;
+      padding: 6px 8px !important;
+      font-size: 13px !important;
+      text-align: right;
+    }
+
+    .stat-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(248, 212, 119, 0.45);
+      font-size: 13px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .error-msg {
+      min-height: 20px;
+      margin: -4px 0 10px;
+      font-size: 13px;
+      color: #ffd166;
+      font-weight: 700;
+    }
+
+    .wish {
+      margin: 12px 0 14px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2.05 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      margin: 12px 0;
+      touch-action: none;
+      background: #dfb046;
+      isolation: isolate;
+    }
+
+    #billStage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      z-index: 20;
+      display: block;
+    }
+
+    #scratchCanvas.done {
+      display: none;
+    }
+
+    .scratch-hint {
+      font-size: 12px;
+      color: #ffe8a3;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .bill-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .bill-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(18, 6, 8, 0.42), rgba(18, 6, 8, 0.24));
+      pointer-events: none;
+    }
+
+    .bill-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bill-corner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      color: #fffbe8;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9);
+    }
+
+    .bill-denom {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(32px, 8.6vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.4px;
+      color: #fff7c2;
+      -webkit-text-stroke: 1.2px rgba(42, 8, 12, 0.85);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 226, 122, 0.45);
+    }
+
+    .bill-wish {
+      font-size: 13px;
+      line-height: 1.3;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(24, 5, 8, 0.62);
+      border: 1px solid rgba(248, 212, 119, 0.5);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="app">
+    <header>
+      <div class="gear-wrap" id="gearWrap">
+        <button class="gear-btn" id="btnSettings" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
+        <button class="cover-x" id="btnCoverX" aria-label="Đóng chế độ" title="Đóng chế độ">×</button>
+      </div>
+      <div class="logo-2027">🐐 2027 • ĐINH MÙI</div>
+      <h1>Lì Xì May Mắn 2027</h1>
+      <p class="subtitle">Mở bao lì xì nhận lộc đầu năm</p>
+    </header>
+
+    <main class="grid" id="grid"></main>
+
+    <section class="history">
+      <div class="history-head">
+        <span>Lịch sử đã nhận</span>
+        <span id="totalAmount">Tổng: 0đ</span>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </div>
+
+  <!-- Modal Cài đặt -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="logo-2027">⚙️ CÀI ĐẶT</div>
+
+      <div class="folder-box">
+        <div class="folder-title">Cài đặt mệnh giá</div>
+        <div style="font-size:12px;opacity:0.9;">Nhập các mệnh giá (VNĐ), cách nhau bằng dấu phẩy:</div>
+        <textarea id="denomInput"></textarea>
+
+        <div style="font-size:12px;opacity:0.9;">Số lượng mệnh giá hiển thị / số bao:</div>
+        <input type="number" id="denomCountInput" min="1" max="12" step="1" />
+
+        <div class="controls" style="justify-content:flex-start;">
+          <button class="btn" id="btnSaveSettings">Lưu</button>
+          <button class="btn btn-ghost" id="btnCancelSettings">Hủy</button>
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button class="btn" id="btnShuffle">Làm mới bộ bao</button>
+        <button class="btn btn-ghost" id="btnReset">Xóa lịch sử</button>
+      </div>
+
+      <button class="btn" id="btnOpenAllEnvelopes" style="width:100%;">
+        Mở toàn bộ bao
+      </button>
+
+      <button class="exit-row" id="btnOpenAdmin">
+        <span class="exit-pill">Thoát</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Đăng nhập Admin -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="logo-2027">🔐 ADMIN</div>
+      <p class="wish" style="font-size:13px;margin:10px 0 0;">
+        Nhập mật khẩu để truy cập VIP:
+      </p>
+      <input type="password" id="adminPassInput" inputmode="numeric" placeholder="Nhập mật khẩu admin" autocomplete="off" />
+      <div class="error-msg" id="authError"></div>
+      <div class="controls">
+        <button class="btn" id="btnLoginAdmin">Đăng nhập</button>
+        <button class="btn btn-ghost" id="btnCancelAuth">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal VIP (50k – 1500k) -->
+  <div class="modal-backdrop" id="vipModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="logo-2027">👑 VIP</div>
+
+      <div class="stat-box" id="vipStats"></div>
+
+      <div class="folder-box">
+        <div class="folder-title">Tỉ lệ mở mệnh giá VIP (50k – 1500k)</div>
+        <div class="vip-grid">
+          <label class="vip-item"><span>50k</span><input type="number" id="vip50" min="0" step="1" /></label>
+          <label class="vip-item"><span>100k</span><input type="number" id="vip100" min="0" step="1" /></label>
+          <label class="vip-item"><span>200k</span><input type="number" id="vip200" min="0" step="1" /></label>
+          <label class="vip-item"><span>500k</span><input type="number" id="vip500" min="0" step="1" /></label>
+          <label class="vip-item"><span>1000k</span><input type="number" id="vip1000" min="0" step="1" /></label>
+          <label class="vip-item"><span>1500k</span><input type="number" id="vip1500" min="0" step="1" /></label>
+        </div>
+        <button class="btn" id="btnToggleVip" style="width:100%;">Bật chế độ VIP</button>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-ghost" id="btnCloseVip" style="flex:1;">Đóng</button>
+        <button class="btn btn-ghost" id="btnLogoutAdmin" style="flex:1;">Đăng xuất</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cào & Kết quả mở bao -->
+  <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="logo-2027">🎆 KHAI XUÂN 2027</div>
+      <div class="scratch-stage" id="scratchStage">
+        <div id="billStage"></div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <div class="scratch-hint" id="scratchHint">Dùng ngón tay cào lớp nhũ vàng để mở lộc</div>
+      <div class="controls">
+        <button class="btn btn-ghost" id="btnRevealNow">Mở nhanh</button>
+        <button class="btn" id="btnCloseResult" disabled style="opacity:0.55;">Nhận lộc</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "lixi_2027_real_bill_art_v1";
+    const ADMIN_PASS = "113392";
+    const ALL_SET = [10000, 20000, 50000, 100000, 200000, 500000];
+    const DEFAULT_DENOMS = [10000, 20000, 50000, 100000, 200000, 500000];
+    const VIP_DENOMS = [50000, 100000, 200000, 500000, 1000000, 1500000];
+
+    const BILL_THEMES = {
+      10000:   { bg: "#2b6f73", mid: "#5aa5a3", border: "#d9b35f", goat: "#ffe39a" },
+      20000:   { bg: "#24669e", mid: "#5da4d6", border: "#e4c46e", goat: "#fff0b8" },
+      50000:   { bg: "#9e3b67", mid: "#df7aa8", border: "#f5d37c", goat: "#fff1be" },
+      100000:  { bg: "#1c6b47", mid: "#4ca678", border: "#e8c86f", goat: "#fff2be" },
+      200000:  { bg: "#9e3d33", mid: "#df7967", border: "#f3cf76", goat: "#ffefba" },
+      500000:  { bg: "#1e4b8f", mid: "#4e83c4", border: "#e6c36c", goat: "#fff0b8" },
+      1000000: { bg: "#8f6416", mid: "#d6a434", border: "#fff0b5", goat: "#fff8d6" },
+      1500000: { bg: "#7d1736", mid: "#c8446c", border: "#ffd37d", goat: "#fff1be" }
+    };
+
+    const BILL_ART_IMAGES = {
+      10000: "",
+      20000: "",
+      50000: "",
+      100000: "",
+      200000: "",
+      500000: "",
+      1000000: "",
+      1500000: ""
+    };
+
+    function createBillArtDataUri(amount) {
+      if (BILL_ART_IMAGES[amount]) return BILL_ART_IMAGES[amount];
+      const t = BILL_THEMES[amount] || BILL_THEMES[10000];
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${t.bg}"/>
+              <stop offset="50%" stop-color="${t.mid}"/>
+              <stop offset="100%" stop-color="${t.bg}"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="45%">
+              <stop offset="0%" stop-color="${t.goat}" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="${t.bg}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="840" height="380" fill="url(#g)"/>
+          <rect width="840" height="380" fill="url(#glow)"/>
+          <rect x="18" y="18" width="804" height="344" rx="14" fill="none" stroke="${t.border}" stroke-width="6"/>
+          <rect x="30" y="30" width="780" height="320" rx="10" fill="none" stroke="${t.goat}" stroke-opacity="0.55" stroke-width="2"/>
+          <circle cx="155" cy="190" r="82" fill="none" stroke="${t.goat}" stroke-opacity="0.35" stroke-width="3"/>
+          <circle cx="685" cy="190" r="82" fill="none" stroke="${t.goat}" stroke-opacity="0.35" stroke-width="3"/>
+          <ellipse cx="420" cy="192" rx="158" ry="118" fill="${t.bg}" fill-opacity="0.45" stroke="${t.border}" stroke-width="3"/>
+          <g transform="translate(420,204)" fill="none" stroke="${t.goat}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-38,24 C-44,-14 -24,-48 6,-50 C24,-51 36,-38 40,-24 L62,-18 L44,-6 L42,26 L26,26 L24,62 L8,62 L8,26 L-18,26 L-18,62 L-34,62 L-34,24 Z" fill="${t.goat}" fill-opacity="0.22"/>
+            <path d="M-12,-48 C-34,-84 -68,-74 -64,-44 C-61,-26 -42,-24 -32,-34"/>
+            <path d="M18,-48 C34,-84 68,-74 64,-44 C61,-26 42,-24 32,-34"/>
+            <circle cx="16" cy="-34" r="3.5" fill="${t.goat}"/>
+          </g>
+          <g fill="${t.border}" opacity="0.72">
+            <circle cx="72" cy="72" r="10"/><circle cx="768" cy="72" r="10"/>
+            <circle cx="72" cy="308" r="10"/><circle cx="768" cy="308" r="10"/>
+          </g>
+        </svg>
+      `.trim();
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const DENOM_SOUNDS = {
+      10000: { type: "sine", notes: [523.25, 659.25], step: 0.08, dur: 0.25 },
+      20000: { type: "triangle", notes: [587.33, 783.99], step: 0.08, dur: 0.28 },
+      50000: { type: "triangle", notes: [659.25, 880, 1046.5], step: 0.07, dur: 0.32 },
+      100000: { type: "sine", notes: [783.99, 987.77, 1174.66], step: 0.07, dur: 0.38 },
+      200000: { type: "sawtooth", notes: [523.25, 783.99, 1046.5, 1318.5], step: 0.065, dur: 0.42 },
+      500000: { type: "triangle", notes: [659.25, 880, 1174.66, 1567.98], step: 0.065, dur: 0.5 },
+      1000000: { type: "sine", notes: [523.25, 659.25, 783.99, 1046.5, 1567.98], step: 0.06, dur: 0.6 },
+      1500000: { type: "triangle", notes: [587.33, 880, 1174.66, 1567.98, 2093.0], step: 0.055, dur: 0.72 }
+    };
+
+    const WISHES_2027 = [
+      "Đinh Mùi 2027 vạn sự hanh thông, tài lộc gõ cửa!",
+      "Năm Dê vàng sung túc, sức khỏe dồi dào, an khang!",
+      "Khai xuân rực rỡ, tiền vào như nước, lộc đầy nhà!",
+      "Tết 2027 bình an trọn vẹn, sự nghiệp bứt phá!",
+      "Cung chúc tân xuân, gia đạo êm ấm, cười tươi quanh năm!"
+    ];
+
+    let audioCtx = null;
+    let lastScratchTick = 0;
+    let state = loadState();
+    let isAdminAuthed = false;
+    let vipMode = {
+      active: false,
+      weights: { 50000: 60, 100000: 20, 200000: 10, 500000: 6, 1000000: 3, 1500000: 1 }
+    };
+    let allMode = { active: false, assignments: [], openedMap: {} };
+    let isOpening = false;
+    let pendingReveal = null;
+
+    const gearWrap = document.getElementById("gearWrap");
+    const gridEl = document.getElementById("grid");
+    const historyEl = document.getElementById("historyList");
+    const totalEl = document.getElementById("totalAmount");
+    const settingsModal = document.getElementById("settingsModal");
+    const denomInput = document.getElementById("denomInput");
+    const denomCountInput = document.getElementById("denomCountInput");
+    const authModal = document.getElementById("authModal");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const authError = document.getElementById("authError");
+    const vipModal = document.getElementById("vipModal");
+    const vipStats = document.getElementById("vipStats");
+    const vipInputs = {
+      50000: document.getElementById("vip50"),
+      100000: document.getElementById("vip100"),
+      200000: document.getElementById("vip200"),
+      500000: document.getElementById("vip500"),
+      1000000: document.getElementById("vip1000"),
+      1500000: document.getElementById("vip1500")
+    };
+    const btnToggleVip = document.getElementById("btnToggleVip");
+    const resultModal = document.getElementById("resultModal");
+    const scratchCanvas = document.getElementById("scratchCanvas");
+    const scratchCtx = scratchCanvas.getContext("2d");
+    const scratchHint = document.getElementById("scratchHint");
+    const btnRevealNow = document.getElementById("btnRevealNow");
+    const btnCloseResult = document.getElementById("btnCloseResult");
+
+    function ensureAudio() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return null;
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playScratchTick() {
+      const nowMs = Date.now();
+      if (nowMs - lastScratchTick < 95) return;
+      lastScratchTick = nowMs;
+      try {
+        const ctxAudio = ensureAudio();
+        if (!ctxAudio) return;
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1150 + Math.random() * 450, ctxAudio.currentTime);
+        gain.gain.setValueAtTime(0.0001, ctxAudio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.03, ctxAudio.currentTime + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + 0.06);
+        osc.connect(gain).connect(ctxAudio.destination);
+        osc.start();
+        osc.stop(ctxAudio.currentTime + 0.07);
+      } catch (_) {}
+    }
+
+    function playDenomSound(amount) {
+      try {
+        const ctxAudio = ensureAudio();
+        if (!ctxAudio) return;
+        const cfg = DENOM_SOUNDS[amount] || DENOM_SOUNDS[10000];
+        const now = ctxAudio.currentTime;
+        cfg.notes.forEach((freq, idx) => {
+          const osc = ctxAudio.createOscillator();
+          const gain = ctxAudio.createGain();
+          osc.type = cfg.type;
+          const start = now + idx * cfg.step;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(cfg.type === "sawtooth" ? 0.05 : 0.12, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + cfg.dur);
+          osc.connect(gain).connect(ctxAudio.destination);
+          osc.start(start);
+          osc.stop(start + cfg.dur + 0.03);
+        });
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            displayDenoms: Array.isArray(p.displayDenoms) && p.displayDenoms.length ? p.displayDenoms : [...DEFAULT_DENOMS],
+            denomCount: Number.isFinite(Number(p.denomCount)) && Number(p.denomCount) > 0 ? Math.min(12, Math.max(1, Number(p.denomCount))) : 6,
+            realHistory: Array.isArray(p.realHistory) ? p.realHistory : [],
+            testHistory: Array.isArray(p.testHistory) ? p.testHistory : []
+          };
+        }
+      } catch (_) {}
+      return { displayDenoms: [...DEFAULT_DENOMS], denomCount: 6, realHistory: [], testHistory: [] };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function formatVND(n) {
+      return new Intl.NumberFormat("vi-VN").format(n) + "đ";
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickVipAmount() {
+      const list = VIP_DENOMS.map((val) => ({ val, w: Math.max(0, Number(vipMode.weights[val]) || 0) }));
+      const total = list.reduce((s, x) => s + x.w, 0);
+      if (total <= 0) return 50000;
+      let r = Math.random() * total;
+      for (const x of list) { r -= x.w; if (r <= 0) return x.val; }
+      return 50000;
+    }
+
+    function pickNormalAmount() {
+      const r = Math.random() * 1000;
+      if (r < 340) return 10000;
+      if (r < 995) return 20000;
+      return 50000;
+    }
+
+    function syncGearCover() {
+      gearWrap.classList.toggle("masked", allMode.active || vipMode.active);
+    }
+
+    function buildBillCard(amount, wish) {
+      const artUrl = createBillArtDataUri(amount);
+      return `
+        <div class="bill-card" style="background-image:url('${artUrl}')">
+          <div class="bill-content">
+            <div class="bill-corner">
+              <span>${formatVND(amount)}</span>
+              <span>2027</span>
+            </div>
+            <div class="bill-denom">${formatVND(amount)}</div>
+            <div class="bill-wish">${wish}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initScratchLayer() {
+      const stage = document.getElementById("scratchStage");
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(rect.width));
+      const h = Math.max(1, Math.round(rect.height));
+
+      scratchCanvas.classList.remove("done");
+      scratchCanvas.width = w * dpr;
+      scratchCanvas.height = h * dpr;
+      scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      scratchCtx.globalCompositeOperation = "source-over";
+      scratchCtx.globalAlpha = 1;
+
+      const grad = scratchCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#ffe9a8");
+      grad.addColorStop(0.5, "#dfb046");
+      grad.addColorStop(1, "#b47c1d");
+      scratchCtx.fillStyle = grad;
+      scratchCtx.fillRect(0, 0, w, h);
+
+      scratchCtx.fillStyle = "rgba(72, 12, 16, 0.85)";
+      scratchCtx.font = "800 16px system-ui, -apple-system, sans-serif";
+      scratchCtx.textAlign = "center";
+      scratchCtx.textBaseline = "middle";
+      scratchCtx.fillText("CÀO LỚP NHŨ VÀNG", w / 2, h / 2);
+    }
+
+    function completeScratch() {
+      if (!pendingReveal || pendingReveal.completed) return;
+      pendingReveal.completed = true;
+
+      scratchCanvas.classList.add("done");
+      btnRevealNow.style.display = "none";
+      btnCloseResult.disabled = false;
+      btnCloseResult.style.opacity = "1";
+      scratchHint.textContent = "Đã mở lộc trọn vẹn!";
+
+      const { idx, amount, time, ts, isTest } = pendingReveal;
+      if (isTest) {
+        allMode.openedMap[idx] = amount;
+        state.testHistory.unshift({ label: `Bao #${idx + 1}`, amount, time, ts });
+      } else {
+        state.realHistory.unshift({ label: `Bao #${idx + 1}`, amount, time, ts });
+      }
+      saveState();
+      renderHistory();
+      renderGrid();
+
+      launchFireworks();
+      playDenomSound(amount);
+    }
+
+    function getScratchClearedRatio() {
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+      if (!w || !h) return 0;
+      const data = scratchCtx.getImageData(0, 0, w, h).data;
+      let cleared = 0, total = 0;
+      for (let i = 3; i < data.length; i += 16) { total++; if (data[i] < 90) cleared++; }
+      return total ? cleared / total : 0;
+    }
+
+    let isScratching = false;
+    function scratchAt(clientX, clientY) {
+      if (!pendingReveal || pendingReveal.completed) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      scratchCtx.save();
+      scratchCtx.globalCompositeOperation = "destination-out";
+      scratchCtx.globalAlpha = 1;
+      scratchCtx.beginPath();
+      scratchCtx.arc(clientX - rect.left, clientY - rect.top, 22, 0, Math.PI * 2);
+      scratchCtx.fill();
+      scratchCtx.restore();
+      playScratchTick();
+      if (getScratchClearedRatio() >= 0.55) completeScratch();
+    }
+
+    scratchCanvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      isScratching = true;
+      scratchCanvas.setPointerCapture?.(e.pointerId);
+      scratchAt(e.clientX, e.clientY);
+    });
+    scratchCanvas.addEventListener("pointermove", (e) => { if (isScratching) scratchAt(e.clientX, e.clientY); });
+    scratchCanvas.addEventListener("pointerup", () => { isScratching = false; });
+    scratchCanvas.addEventListener("pointercancel", () => { isScratching = false; });
+
+    function renderGrid() {
+      gridEl.innerHTML = "";
+      syncGearCover();
+      const count = allMode.active ? ALL_SET.length : state.denomCount;
+      for (let i = 0; i < count; i++) {
+        const openedAmount = allMode.active ? allMode.openedMap[i] : undefined;
+        const isOpened = allMode.active && openedAmount !== undefined;
+        const btn = document.createElement("button");
+        btn.className = `envelope ${isOpened ? "opened" : ""}`;
+        btn.disabled = isOpened;
+        btn.innerHTML = isOpened
+          ? `<div class="seal">✓</div><div class="env-label">BAO #${i + 1}</div><div class="env-amount">${formatVND(openedAmount)}</div>`
+          : `<div class="seal">🐐</div><div class="env-label">BAO #${i + 1}</div>`;
+        btn.addEventListener("click", () => handleOpenEnvelope(i, btn));
+        gridEl.appendChild(btn);
+      }
+    }
+
+    function renderHistory() {
+      const realSum = state.realHistory.reduce((acc, it) => acc + it.amount, 0);
+      const testSum = state.testHistory.reduce((acc, it) => acc + it.amount, 0);
+      const combined = [...state.realHistory, ...state.testHistory].sort((a, b) => b.ts - a.ts);
+      totalEl.textContent = `Tổng: ${formatVND(realSum + testSum)}`;
+      if (!combined.length) {
+        historyEl.innerHTML = `<div style="text-align:center;opacity:0.75;font-size:13px;">Chưa có bao lì xì nào được mở.</div>`;
+        return;
+      }
+      historyEl.innerHTML = combined.map((it) => `<div class="history-item"><span>${it.label} • ${it.time}</span><strong>${formatVND(it.amount)}</strong></div>`).join("");
+    }
+
+    function renderVipStats() {
+      const realSum = state.realHistory.reduce((acc, it) => acc + it.amount, 0);
+      const testSum = state.testHistory.reduce((acc, it) => acc + it.amount, 0);
+      vipStats.innerHTML = `
+        <div>Tổng mở thật: <strong>${formatVND(realSum)}</strong></div>
+        <div>Tổng mở test: <strong>${formatVND(testSum)}</strong></div>
+        <div>Lì xì thật (trừ test): <strong>${formatVND(realSum - testSum)}</strong></div>
+      `;
+    }
+
+    function handleOpenEnvelope(idx, btnEl) {
+      if (isOpening) return;
+      if (allMode.active && allMode.openedMap[idx] !== undefined) return;
+      isOpening = true;
+      btnEl.classList.add("opening");
+
+      const isTest = allMode.active;
+      const amount = isTest ? allMode.assignments[idx] : (vipMode.active ? pickVipAmount() : pickNormalAmount());
+      const wish = WISHES_2027[Math.floor(Math.random() * WISHES_2027.length)];
+      const nowObj = new Date();
+      const now = nowObj.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+
+      setTimeout(() => {
+        if (!isTest) {
+          pendingReveal = { idx, amount, wish, time: now, ts: nowObj.getTime(), isTest: false, completed: false };
+          document.getElementById("billStage").innerHTML = buildBillCard(amount, wish);
+          scratchHint.textContent = "Dùng ngón tay cào lớp nhũ vàng để lộ tiền & lời chúc";
+          btnRevealNow.style.display = "";
+          btnCloseResult.disabled = true;
+          btnCloseResult.style.opacity = "0.55";
+          resultModal.classList.add("show");
+          initScratchLayer();
+          requestAnimationFrame(() => initScratchLayer());
+        } else {
+          allMode.openedMap[idx] = amount;
+          state.testHistory.unshift({ label: `Bao #${idx + 1}`, amount, time: now, ts: nowObj.getTime() });
+          saveState();
+          renderHistory();
+          renderGrid();
+
+          pendingReveal = { completed: true };
+          document.getElementById("billStage").innerHTML = buildBillCard(amount, wish);
+          scratchCanvas.classList.add("done");
+          scratchHint.textContent = "Đã mở bao toàn bộ";
+          btnRevealNow.style.display = "none";
+          btnCloseResult.disabled = false;
+          btnCloseResult.style.opacity = "1";
+          resultModal.classList.add("show");
+          launchFireworks();
+          playDenomSound(amount);
+        }
+        isOpening = false;
+      }, 420);
+    }
+
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    let sparks = [], blossoms = [];
+
+    function resizeFx() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initBlossoms() {
+      const w = window.innerWidth, h = window.innerHeight;
+      blossoms = Array.from({ length: 22 }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: 4 + Math.random() * 4.5,
+        vy: 0.7 + Math.random() * 1.1, vx: -0.4 + Math.random() * 0.9,
+        rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.04,
+        color: Math.random() > 0.35 ? "#ff9ebb" : "#ffd166"
+      }));
+    }
+
+    function burstAt(cx, cy, count = 40) {
+      const palette = ["#ffd166", "#ff595e", "#fff3b0", "#ffca3a", "#ff9f1c"];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.15;
+        const speed = 2 + Math.random() * 5.2;
+        sparks.push({
+          x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          alpha: 1, decay: 0.015 + Math.random() * 0.016,
+          color: palette[Math.floor(Math.random() * palette.length)], size: 2.2 + Math.random() * 2.5
+        });
+      }
+    }
+
+    function launchFireworks() {
+      const w = window.innerWidth, h = window.innerHeight;
+      burstAt(w * 0.25, h * 0.26, 40);
+      burstAt(w * 0.75, h * 0.24, 40);
+      setTimeout(() => burstAt(w * 0.5, h * 0.34, 40), 180);
+    }
+
+    function loopFx() {
+      const w = window.innerWidth, h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+      for (const b of blossoms) {
+        b.x += b.vx + Math.sin(b.y * 0.02) * 0.35;
+        b.y += b.vy; b.rot += b.vr;
+        if (b.y > h + 16) { b.y = -16; b.x = Math.random() * w; }
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot);
+        ctx.fillStyle = b.color; ctx.globalAlpha = 0.78;
+        ctx.beginPath(); ctx.ellipse(0, 0, b.r * 1.15, b.r * 0.65, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      for (const s of sparks) {
+        s.x += s.vx; s.y += s.vy; s.vy += 0.08; s.alpha -= s.decay;
+        ctx.globalAlpha = Math.max(0, s.alpha); ctx.fillStyle = s.color;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      sparks = sparks.filter((s) => s.alpha > 0);
+      requestAnimationFrame(loopFx);
+    }
+
+    function openVipModal() {
+      VIP_DENOMS.forEach((val) => { vipInputs[val].value = vipMode.weights[val] ?? 0; });
+      btnToggleVip.textContent = vipMode.active ? "Tắt chế độ VIP" : "Bật chế độ VIP";
+      renderVipStats();
+      vipModal.classList.add("show");
+    }
+
+    document.getElementById("btnSettings").addEventListener("click", () => {
+      denomInput.value = state.displayDenoms.join(", ");
+      denomCountInput.value = state.denomCount;
+      settingsModal.classList.add("show");
+    });
+    document.getElementById("btnCancelSettings").addEventListener("click", () => settingsModal.classList.remove("show"));
+    document.getElementById("btnSaveSettings").addEventListener("click", () => {
+      const nums = denomInput.value.split(",").map((s) => parseInt(s.replace(/[^\d]/g, ""), 10)).filter((n) => Number.isFinite(n) && n > 0);
+      if (nums.length) state.displayDenoms = nums;
+      const cnt = parseInt(denomCountInput.value, 10);
+      if (Number.isFinite(cnt) && cnt >= 1 && cnt <= 12) state.denomCount = cnt;
+      saveState(); settingsModal.classList.remove("show"); renderGrid();
+    });
+
+    document.getElementById("btnOpenAllEnvelopes").addEventListener("click", () => {
+      vipMode.active = false;
+      allMode = { active: true, assignments: shuffleArray(ALL_SET), openedMap: {} };
+      settingsModal.classList.remove("show"); renderGrid();
+    });
+
+    document.getElementById("btnCoverX").addEventListener("click", () => {
+      allMode = { active: false, assignments: [], openedMap: {} };
+      vipMode.active = false; renderGrid();
+    });
+
+    document.getElementById("btnOpenAdmin").addEventListener("click", () => {
+      settingsModal.classList.remove("show");
+      if (isAdminAuthed) openVipModal();
+      else { authError.textContent = ""; adminPassInput.value = ""; authModal.classList.add("show"); setTimeout(() => adminPassInput.focus(), 50); }
+    });
+    document.getElementById("btnCancelAuth").addEventListener("click", () => authModal.classList.remove("show"));
+    document.getElementById("btnLoginAdmin").addEventListener("click", () => {
+      if (adminPassInput.value.trim() === ADMIN_PASS) { isAdminAuthed = true; authModal.classList.remove("show"); openVipModal(); }
+      else authError.textContent = "Mật khẩu admin không đúng.";
+    });
+    adminPassInput.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("btnLoginAdmin").click(); });
+
+    document.getElementById("btnToggleVip").addEventListener("click", () => {
+      VIP_DENOMS.forEach((val) => { vipMode.weights[val] = Math.max(0, parseFloat(vipInputs[val].value) || 0); });
+      vipMode.active = !vipMode.active;
+      allMode = { active: false, assignments: [], openedMap: {} };
+      vipModal.classList.remove("show"); renderGrid();
+    });
+    document.getElementById("btnCloseVip").addEventListener("click", () => vipModal.classList.remove("show"));
+    document.getElementById("btnLogoutAdmin").addEventListener("click", () => { isAdminAuthed = false; vipModal.classList.remove("show"); });
+
+    btnRevealNow.addEventListener("click", completeScratch);
+    btnCloseResult.addEventListener("click", () => {
+      if (pendingReveal && !pendingReveal.completed) return;
+      resultModal.classList.remove("show"); pendingReveal = null;
+      if (!allMode.active) renderGrid();
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      if (allMode.active) allMode.assignments = shuffleArray(ALL_SET);
+      renderGrid();
+      settingsModal.classList.remove("show");
+    });
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state.realHistory = []; state.testHistory = [];
+      if (allMode.active) allMode.openedMap = {};
+      saveState();
+      renderHistory();
+      renderGrid();
+      settingsModal.classList.remove("show");
+    });
+
+    window.addEventListener("resize", () => { resizeFx(); initBlossoms(); });
+    resizeFx(); initBlossoms(); loopFx(); renderGrid(); renderHistory();
+  </script>
+</body>
+</html>
